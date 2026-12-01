@@ -20,6 +20,19 @@ void main() {
       expect(item.roleFor('fr'), 'Engenheiro');
     });
 
+    test('summaryFor is null without a summary and resolves one', () {
+      expect(item.summaryFor('en'), isNull);
+      const withSummary = CvExperienceItem(
+        company: 'Acme',
+        period: '2020 - 2021',
+        role: {'pt': 'Engenheiro'},
+        summary: {'pt': 'Resumo', 'en': 'Summary'},
+        description: {'pt': 'Descrição'},
+      );
+      expect(withSummary.summaryFor('en'), 'Summary');
+      expect(withSummary.summaryFor('fr'), 'Resumo');
+    });
+
     CvExperienceItem withPeriod(String period) => CvExperienceItem(
           company: 'Acme',
           period: period,

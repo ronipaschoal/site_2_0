@@ -370,6 +370,9 @@ String buildSeoContent(String language, Map<String, String> strings) {
     out.writeln('<article><h3>${e.convert(item.role.resolve(language))} — '
         '${e.convert(item.company)}</h3>');
     out.writeln('<p>${e.convert(item.period)}</p>');
+    if (item.summaryFor(language) case final summary?) {
+      out.writeln('<p>${e.convert(summary)}</p>');
+    }
     out.writeln('<p>${e.convert(item.description.resolve(language))}</p>'
         '</article>');
   }

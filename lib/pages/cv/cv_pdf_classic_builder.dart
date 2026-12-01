@@ -312,6 +312,15 @@ sealed class CvPdfClassicBuilder {
             ),
           ),
         ),
+        if (role.summaryFor(languageCode) case final summary?)
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(bottom: 6),
+            child: pw.Text(
+              summary,
+              textAlign: pw.TextAlign.justify,
+              style: const pw.TextStyle(fontSize: 10, color: _ink),
+            ),
+          ),
         for (final highlight in role.highlightsFor(languageCode))
           _bullet(highlight),
       ],

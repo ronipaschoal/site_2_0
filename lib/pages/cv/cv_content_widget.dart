@@ -484,6 +484,14 @@ class _CvRoleWidget extends StatelessWidget {
           ],
         ),
         RpTheme.spacerSmall,
+        if (item.summaryFor(languageCode) case final summary?) ...[
+          A11ySelectableText(
+            summary,
+            textAlign: TextAlign.start,
+            style: const TextStyle(fontSize: 14.5),
+          ),
+          RpTheme.spacerSmall,
+        ],
         for (final highlight in item.highlightsFor(languageCode))
           Padding(
             padding: const EdgeInsets.only(bottom: RpTheme.spacingSmallX),

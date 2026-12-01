@@ -14,16 +14,23 @@ class CvExperienceItem with CvPeriod {
   @override
   final String period;
   final Map<String, String> role;
+
+  /// Optional overview of the whole role, shown as prose above the
+  /// [highlightsFor] bullets, which then read as its main points.
+  final Map<String, String>? summary;
   final Map<String, String> description;
 
   const CvExperienceItem({
     required this.company,
     required this.period,
     required this.role,
+    this.summary,
     required this.description,
   });
 
   String roleFor(String languageCode) => role.resolve(languageCode);
+
+  String? summaryFor(String languageCode) => summary?.resolve(languageCode);
 
   String descriptionFor(String languageCode) =>
       description.resolve(languageCode);

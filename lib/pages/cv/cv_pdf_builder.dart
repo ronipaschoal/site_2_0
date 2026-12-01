@@ -469,6 +469,19 @@ sealed class CvPdfBuilder {
       else
         pw.Text(item.roleFor(languageCode), style: roleStyle),
       pw.SizedBox(height: 3),
+      if (item.summaryFor(languageCode) case final summary?)
+        pw.Padding(
+          padding: const pw.EdgeInsets.only(bottom: 3),
+          child: pw.Text(
+            summary,
+            textAlign: pw.TextAlign.justify,
+            style: const pw.TextStyle(
+              fontSize: 9.5,
+              color: _ink,
+              lineSpacing: 2,
+            ),
+          ),
+        ),
       for (final highlight in item.highlightsFor(languageCode))
         _bullet(highlight),
     ];
