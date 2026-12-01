@@ -240,44 +240,53 @@ const cvExperienceList = [
       'pt': 'Engenheiro de Software',
       'en': 'Software Engineer',
     },
+    summary: {
+      'pt': 'Atuei na evolução do backoffice de gestão de conteúdo do Mercado '
+          'Pago, utilizado por equipes internas da Argentina, Brasil e '
+          'México, desenvolvendo funcionalidades em React e TypeScript para '
+          'configuração de shortcuts da home, menu e tab bar, validadas nos '
+          'apps de teste Android e iOS. Utilizei '
+          'Formik, Yup, i18n, SCSS e os Design Systems Andes e AndesX, além '
+          'de Claude Code, ChatGPT e Cursor no desenvolvimento, geração de '
+          'testes e investigação de bugs.',
+      'en': 'Worked on evolving the Mercado Pago content management '
+          'backoffice, used by internal teams in Argentina, Brazil and '
+          'Mexico, building features in React and TypeScript to configure the '
+          'home shortcuts, menu and tab bar, validated in the Android and iOS '
+          'test apps. Used Formik, Yup, i18n, SCSS and '
+          'the Andes and AndesX Design Systems, along with Claude Code, '
+          'ChatGPT and Cursor for development, test generation and bug '
+          'investigation.',
+    },
     description: {
-      'pt': 'Evoluí o backoffice de gestão de conteúdo do app (shortcuts da '
-          'home, menu e tab bar), usado por times internos da Argentina, do '
-          'Brasil e do México, validando as configurações nos apps de teste '
-          'Android e iOS. Desenvolvi o CRUD de banners de campanhas com live '
-          'preview, utilizando React, TypeScript, Formik e Yup. Construí '
-          'interfaces com internacionalização (i18n), utilizando os Design '
-          'Systems internos Andes e AndesX, SCSS e o framework interno Nordic. '
-          'Integrei o front-end às APIs em Go via REST, por meio de um BFF em '
-          'Node.js (Nordic, baseado em Express). Criei endpoints em Go com '
-          'arquitetura hexagonal, MySQL e testes unitários. Implementei testes '
-          'unitários com Jest, elevando a cobertura do front-end de 0 para '
-          'mais de 80%. Entreguei via CI/CD com GitHub e Fury e monitorei as '
-          'aplicações com Datadog, Kibana e Grafana. Apoiei o time no '
-          'desenvolvimento e na refatoração do front-end com pair programming '
-          'e code review, em Kanban com Jira. Acelerei a geração de testes, a '
-          'investigação de bugs e a criação de funcionalidades com Claude '
-          'Code, ChatGPT e Cursor. Configurei o CLAUDE.md do front-end e criei '
-          'um plugin para Claude Code que automatiza a atualização da URL dos '
-          'shortcuts.',
-      'en': "Evolved the app's content management backoffice (home shortcuts, "
-          'menu and tab bar), used by internal teams in Argentina, Brazil and '
-          'Mexico, validating the settings in the Android and iOS test apps. '
-          'Built the campaign banner CRUD with live preview, using React, '
-          'TypeScript, Formik and Yup. Built interfaces with '
-          'internationalization (i18n), using the internal Andes and AndesX '
-          'Design Systems, SCSS and the internal Nordic framework. Integrated '
-          'the front end with the Go APIs over REST through a Node.js BFF '
-          '(Nordic, based on Express). Created Go endpoints with hexagonal '
-          'architecture, MySQL and unit tests. Wrote unit tests with Jest, '
-          'raising front-end coverage from 0 to over 80%. Shipped through '
-          'CI/CD with GitHub and Fury and monitored the applications with '
-          'Datadog, Kibana and Grafana. Supported the team in front-end '
-          'development and refactoring through pair programming and code '
-          'review, using Kanban with Jira. Sped up test generation, bug '
-          'investigation and feature development with Claude Code, ChatGPT and '
-          "Cursor. Set up the front end's CLAUDE.md and created a Claude Code "
-          'plugin that automates updating the shortcuts URL.',
+      'pt': 'Implementei o gerenciamento de banners de campanhas, com live '
+          'preview e validação de formulários. Desenvolvi componentes '
+          'reutilizáveis e otimizei a renderização com useMemo e useCallback, '
+          'utilizando useState e useReducer para gerenciamento de estado. '
+          'Integrei o front-end a APIs REST em Go via BFF Node.js '
+          '(Nordic/Express) e desenvolvi endpoints com arquitetura hexagonal e '
+          'MySQL. Elevei a cobertura de testes do front-end de 0% para mais de '
+          '80%, utilizando Jest e mocks, e padronizei o código com ESLint e '
+          'Prettier. Entreguei via CI/CD (GitHub e Fury) e acompanhei '
+          'aplicações com Datadog, Kibana e Grafana. Colaborei em pair '
+          'programming, code reviews e refatorações, promovendo a troca de '
+          'conhecimentos e boas práticas. Configurei o CLAUDE.md do projeto e '
+          'desenvolvi um plugin para Claude Code que automatiza a atualização '
+          'de URLs dos shortcuts.',
+      'en': 'Built the campaign banner management, with live preview and form '
+          'validation. Developed reusable components and optimized rendering '
+          'with useMemo and useCallback, using useState and useReducer for '
+          'state management. Integrated the front end with Go REST APIs '
+          'through a Node.js BFF (Nordic/Express) and built endpoints with '
+          'hexagonal architecture and MySQL. Raised front-end test coverage '
+          'from 0% to over 80% using Jest and mocks, and standardized the '
+          'code with ESLint and Prettier. Shipped through CI/CD (GitHub and '
+          'Fury) and '
+          'tracked the applications with Datadog, Kibana and Grafana. '
+          'Collaborated through pair programming, code reviews and '
+          'refactoring, encouraging knowledge sharing and good practices. Set '
+          'up the project’s CLAUDE.md and built a Claude Code plugin that '
+          'automates updating the shortcuts URLs.',
     },
   ),
   CvExperienceItem(
@@ -288,11 +297,13 @@ const cvExperienceList = [
       'en': 'Senior Mobile Developer - Flutter',
     },
     description: {
-      'pt': 'Atuei como referência técnica de uma equipe mobile de 3 '
-          'desenvolvedores. Conduzi a avaliação comparativa entre Flutter, '
-          'React Native, Ionic e Xamarin, resultando na adoção do Flutter. '
-          'Defini a arquitetura, as bibliotecas e os padrões técnicos da '
-          'plataforma mobile, alinhados com outras equipes da organização. '
+      'pt': 'Fui convidado, junto com outro desenvolvedor, a estruturar a '
+          'equipe mobile, que chegou a 3 desenvolvedores. Participei da '
+          'avaliação comparativa entre Flutter, React Native, Ionic e Xamarin, '
+          'que resultou na adoção do Flutter. Contribuí para a definição da '
+          'arquitetura, das bibliotecas e dos padrões técnicos da plataforma '
+          'mobile, em alinhamento com outras equipes da organização. Migrei '
+          'aplicações existentes de Ionic para Flutter. '
           'Desenvolvi os aplicativos Minha Comanda Eletrônica e Minha '
           'Governança Hoteleira para Android, iOS e SmartPOS, utilizando '
           'Flutter, Dart, BLoC/Cubit, arquitetura em camadas, Repository '
@@ -313,11 +324,13 @@ const cvExperienceList = [
           'dart-define. Otimizei o CI/CD no Azure DevOps com análise estática, '
           'lint customizado e Git Hooks. Publiquei e mantive os aplicativos na '
           'Google Play, na App Store e em diferentes modelos de SmartPOS.',
-      'en': 'Acted as technical reference for a 3-developer mobile team. Led a '
-          'comparative evaluation of Flutter, React Native, Ionic and Xamarin, '
-          'resulting in the adoption of Flutter. Defined the architecture, '
+      'en': 'Was invited, along with another developer, to build the mobile '
+          'team, which grew to 3 developers. Took part in the comparative '
+          'evaluation of Flutter, React Native, Ionic and Xamarin, which led to '
+          'the adoption of Flutter. Contributed to defining the architecture, '
           'libraries and technical standards of the mobile platform, aligned '
-          'with other teams across the organization. Built the Minha Comanda '
+          'with other teams across the organization. Migrated existing apps '
+          'from Ionic to Flutter. Built the Minha Comanda '
           'Eletrônica and Minha Governança Hoteleira apps for Android, iOS and '
           'SmartPOS, using Flutter, Dart, BLoC/Cubit, layered architecture, '
           'the Repository Pattern and dependency injection with GetIt. '
@@ -375,8 +388,9 @@ const cvExperienceList = [
     },
     description: {
       'pt': 'Desenvolvi de forma autônoma uma aplicação mobile para gestão '
-          'financeira e fiscal de MEIs, da definição da arquitetura e do MVP '
-          'até a segunda versão, publicada na Google Play e na App Store. '
+          'financeira e fiscal de MEIs, da definição da arquitetura e do MVP, '
+          'publicado na Google Play, até a segunda versão, que chegou também '
+          'à App Store. '
           'Estruturei o app de forma modular feature-first, utilizando '
           'Flutter, Dart, BLoC/Cubit, Provider e princípios de inversão de '
           'dependência. Integrei APIs REST com autenticação JWT, refresh token '
@@ -390,8 +404,9 @@ const cvExperienceList = [
           'TestFlight.',
       'en': 'Independently built a mobile app for the financial and tax '
           'management of MEIs (Brazilian micro-entrepreneurs), from defining '
-          'the architecture and the MVP to the second version, published on '
-          'Google Play and the App Store. Structured the app as modular '
+          'the architecture and the MVP, published on Google Play, to the '
+          'second version, which also reached the App Store. Structured the '
+          'app as modular '
           'feature-first, using Flutter, Dart, BLoC/Cubit, Provider and '
           'dependency inversion principles. Integrated REST APIs with JWT '
           'authentication, refresh token and local persistence. Implemented '
@@ -473,13 +488,17 @@ const cvExperienceList = [
     description: {
       'pt': 'Desenvolvi sistemas web e aplicativos mobile híbridos, incluindo '
           'APIs e publicação nas lojas, utilizando PhoneGap, AngularJS, PHP, '
-          'MySQL e SQLite. Desenvolvi uma aplicação desktop em C# integrada a '
+          'CodeIgniter, MySQL e SQLite. Desenvolvi a v2 de uma aplicação web '
+          'mobile multiplataforma, da concepção à publicação nas lojas Apple e '
+          'Google. Desenvolvi uma aplicação desktop em C# integrada a '
           'um dispositivo de monitoramento pulmonar por tomografia por '
           'impedância elétrica (EIT), com leitura de dados em tempo real e '
           'testes unitários.',
       'en': 'Built web systems and hybrid mobile apps, including APIs and '
-          'publishing to the app stores, using PhoneGap, AngularJS, PHP, MySQL '
-          'and SQLite. Built a C# desktop application integrated with a lung '
+          'publishing to the app stores, using PhoneGap, AngularJS, PHP, '
+          'CodeIgniter, MySQL and SQLite. Built version 2 of a cross-platform '
+          'mobile web app, from concept to publishing on the Apple and Google '
+          'stores. Built a C# desktop application integrated with a lung '
           'monitoring device using Electrical Impedance Tomography (EIT), with '
           'real-time data reading and unit tests.',
     },
