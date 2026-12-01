@@ -194,7 +194,7 @@ Kibana, Grafana, Kanban, Jira, Claude Code, ChatGPT, Cursor.
 
 ## TOTVS — Desenvolvedor Mobile Sênior - Flutter
 
-**Período:** Mar/2022 - Abr/2025 · Contratado pela TO-Brasil
+**Período:** Ago/2022 - Abr/2025 · Contratado pela TO-Brasil
 
 ### Contexto
 
@@ -250,6 +250,8 @@ análise estática, lint customizado, Git Hooks.
 
 ### Notas
 
+- No CV, o período publicado começa em Mar/2022, e não em Ago/2022: a
+  diferença é intencional.
 - Evitar dizer que ocupava formalmente o papel de referência técnica. O ponto importante é que fui convidado, junto com outro desenvolvedor, para participar da estruturação da equipe e das definições técnicas.
 - Minha contribuição incluiu a avaliação das tecnologias, a adoção do Flutter e a definição de arquitetura, bibliotecas e padrões.
 
@@ -257,11 +259,14 @@ análise estática, lint customizado, Git Hooks.
 
 ## TOTVS — Desenvolvedor Front-End Pleno
 
-**Período:** Dez/2021 - Fev/2022 · Contratado pela TO-Brasil
+**Período:** Dez/2021 - Ago/2022 · Contratado pela TO-Brasil
 
 ### Contexto
 
 SPA Angular de grande porte para hotelaria.
+
+No CV, o período publicado termina em Fev/2022, e não em Ago/2022: a
+diferença é intencional.
 
 ### Stack
 
