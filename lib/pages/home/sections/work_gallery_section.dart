@@ -72,6 +72,21 @@ class WorkGallerySection extends StatefulWidget {
     ),
     WorkItem(
       title: {
+        'pt': 'Portfólio Web, React e Next.js',
+        'en': 'Web Portfolio, React and Next.js',
+      },
+      tag: 'Web · React · Next.js',
+      description: {
+        'pt':
+            'Meu portfólio de desenvolvimento web em Next.js, React e TypeScript, com parallax ligado ao scroll e HTML estático em dois idiomas.',
+        'en':
+            'My web development portfolio in Next.js, React and TypeScript, with scroll-driven parallax and static HTML in two languages.',
+      },
+      url: 'https://react.ronipaschoal.com.br/',
+      image: 'assets/images/photos/site-roni-paschoal-react.webp',
+    ),
+    WorkItem(
+      title: {
         'pt': 'O Eremita do Iceberg, Flutter',
         'en': 'O Eremita do Iceberg, Flutter',
       },

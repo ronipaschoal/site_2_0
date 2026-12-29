@@ -34,6 +34,7 @@ void main() {
     const projects = {
       'Minha Comanda': 'play.google.com',
       'This site': 'github.com/ronipaschoal/site_2_0',
+      'Web Portfolio': 'react.ronipaschoal.com.br',
       'O Eremita do Iceberg': 'eremitaflutter.ronipaschoal.com.br',
       'Roni Paschoal (V1)': 'angular.ronipaschoal.com.br',
       'Reali Plásticos': 'realiplasticos.com.br',
