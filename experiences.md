@@ -17,117 +17,41 @@ _(completar)_ até eu lembrar do que colocar.
 
 ---
 
-## M-Tech — Desenvolvedor Full Stack
+## M-Tech — Especialista Mobile e Desenvolvedor Full Stack
 
-**Período:** Out/2026 - atual
+**Período:** Out/2026 - atual · Cliente, atendido como PJ
 
-**Projeto:** plataforma digital de serviços ao cidadão (web, iOS e Android)
-para cliente do setor público, sob acordo de confidencialidade.
-
-Ainda não está no CV. Por causa do acordo, não cito o nome da aplicação, do
-órgão, da assistente nem de integrações específicas, nem dados de usuários,
-endereços, domínios, credenciais ou números de produção.
+Projeto sob acordo de confidencialidade: aqui fica só o que está no CV.
 
 ### Contexto
 
-Plataforma com app mobile multiplataforma (iOS e Android) que exibe o front
-web em um WebView, front web em React e API própria na Azure. Trabalho lado a
-lado com o tech lead, com revisão de código cruzada.
+Plataforma digital web e mobile para o setor público municipal de São Paulo.
+Trabalho em parceria com o tech lead e o time.
 
 ### Stack
 
-- **Mobile:** React Native, Expo, EAS, WebView, TestFlight, Google Play.
-- **Front-end:** React, TypeScript, Vite, Tailwind, Radix UI, TanStack Query,
-  DOMPurify, CSP, Figma, WCAG 2.2 AA.
-- **Back-end:** Node.js, TypeScript, Fastify, Zod, PostgreSQL, PostGIS,
-  pgvector, Azure Container Apps, Azure Functions, Azure Blob Storage (SAS),
-  Microsoft Entra ID, JWT, Azure OpenAI.
-- **Cloud, DevOps e qualidade:** Azure, Bicep, Azure DevOps, Vitest, PGlite,
-  Playwright, npm audit, ADRs, runbooks.
+React Native, Expo, WebView, React, TypeScript, Tailwind, Radix UI, TanStack
+Query, Node.js, Fastify, Zod, PostgreSQL, Azure, Bicep, Azure DevOps, Vitest,
+Playwright.
 
 ### O que fiz
 
-#### Mobile multiplataforma
-
-- Evoluí um aplicativo multiplataforma (iOS e Android) em React Native com
-  Expo, que exibe o front web dentro de um WebView, cuidando da integração
-  entre a parte nativa e o site.
-- Publiquei versões de teste do app com Expo (EAS) no TestFlight e no Google
-  Play e controlei o versionamento das publicações.
-- Corrigi diferenças de comportamento entre iOS e Android no WebView: o
-  teclado cobria o campo em foco no Android com tela cheia (targetSdk 35+), e
-  o iOS fazia zoom automático ao focar campos. Mantive o zoom por pinça
-  (WCAG 1.4.4).
-- Sincronizei o tema claro e escuro entre a parte nativa do app e o site,
-  acabando com o flash branco ao abrir e mantendo funcionando as versões
-  antigas do app ainda instaladas.
-- Configurei perfis de build por ambiente (DEV, HML e produção), com travas
-  que impedem gerar um build sem a configuração obrigatória.
-- Criei o pipeline de CI/CD do app no Azure DevOps: testes, build por
-  plataforma e envio às lojas com etapa de aprovação.
-
-#### Front-end
-
-- Conduzi o redesenho do front web a partir do Figma, com meta de
-  acessibilidade WCAG 2.2 AA, usando React, TypeScript, Vite, Tailwind, Radix
-  UI e TanStack Query. Removi a interface antiga ao final.
-- Zerei os erros de tipagem do front e adicionei verificação de tipos
-  (typecheck) ao CI.
-- Corrigi vulnerabilidades web: XSS no conteúdo exibido (DOMPurify), política
-  de segurança de conteúdo (CSP) e cabeçalhos de segurança.
-
-#### Back-end
-
-- Desenvolvi uma API REST em Node.js com TypeScript, Fastify e Zod no Azure
-  Container Apps, sobre PostgreSQL com PostGIS e pgvector.
-- Transformei as regras de acesso que ficavam no banco (políticas RLS) em
-  regras de autorização na API.
-- Desenvolvi Azure Functions para sincronizar dados abertos, enviar
-  notificações (push e e-mail), fazer manutenção e gerar analytics.
-- Implementei upload e leitura de arquivos no Azure Blob Storage com links
-  temporários (SAS) e moderação de imagens.
-- Implementei autenticação com Microsoft Entra ID e, depois, login próprio com
-  JWT, incluindo política de senha e tratamento de sessão expirada.
-- Implementei os direitos do titular previstos na LGPD (exportação e exclusão
-  dos dados) e tirei os dados pessoais dos logs.
-- Evoluí um assistente conversacional com Azure OpenAI, com chamadas a
-  ferramentas, tempo limite por turno, tratamento do filtro de conteúdo e
-  proteção contra prompt injection. Ele é avaliado por uma bateria de
-  cenários automatizados.
-
-#### Cloud, DevOps e qualidade
-
-- Executei, junto ao tech lead, a migração da plataforma entre provedores de
-  nuvem para a Azure, com infraestrutura como código em Bicep.
-- Estruturei pipelines no Azure DevOps: CI a cada pull request e deploy após o
-  merge para DEV, HML e produção, com as migrações do banco rodando antes da
-  publicação da API.
-- Montei testes automatizados com Vitest, usando banco PostgreSQL em memória
-  (PGlite) e PostgreSQL real no CI, além de testes ponta a ponta com
-  Playwright.
-- Coloquei piso de cobertura e npm audit como etapas que bloqueiam o pipeline
-  quando falham.
-- Trabalho lado a lado com o tech lead, com revisão de código cruzada, e
-  registro as decisões técnicas em ADRs e runbooks.
+- Evoluo a aplicação mobile multiplataforma em React Native com Expo, cuidando
+  da integração entre a parte nativa e o conteúdo web via WebView, do
+  armazenamento seguro do token e do uso sem conexão.
+- Participei do redesenho do front-end a partir do Figma, com meta de
+  acessibilidade WCAG 2.2 AA.
+- Desenvolvi, em equipe, uma API REST em Node.js, com autenticação e regras de
+  autorização.
+- Estruturei pipelines de CI/CD no Azure DevOps e executei, junto ao tech lead,
+  a migração da infraestrutura para a Azure, com Bicep.
+- Implementei testes automatizados com Vitest e Playwright, com piso de
+  cobertura no pipeline.
 
 ### Resultados e números
 
-- Assistente conversacional avaliado por uma bateria de cenários
-  automatizados.
-- Erros de tipagem do front zerados, com typecheck no CI.
-- _(completar)_
-
-### Notas
-
-- Na migração para a Azure, o verbo é "Executei, junto ao tech lead", e não
-  "Conduzi", porque o trabalho foi feito em par.
-- Se precisar caber em menos linhas, os tópicos mais fortes para uma vaga full
-  stack são: o primeiro de Mobile (o app multiplataforma), o primeiro de
-  Front-end (o redesenho), o primeiro de Back-end (a API), o primeiro de
-  Cloud (a migração) e o segundo de Cloud (os pipelines).
-- Para o CV, falta escrever o resumo (como no Mercado Pago).
-- Origem da migração e quantidade de cenários do assistente ficam de fora de
-  propósito: são informação interna do cliente.
+- Erros de tipagem do front-end: de 191 para 0, com verificação no CI.
+- Suíte de testes da API: de 153 s para 75 s em medição local.
 
 ---
 

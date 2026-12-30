@@ -65,40 +65,29 @@ String cvStackLineFor({String focus = cvDefaultFocus}) {
 }
 
 /// The résumé's summary. It doesn't follow the focus: the mobile experience
-/// reads as hybrid whatever the résumé is pitched at.
+/// reads as cross-platform whatever the résumé is pitched at.
 String cvSummaryFor(String languageCode) {
   return switch (languageCode) {
-    'en' => "I've been developing software for over 8 years, more than 5 "
-        'of them dedicated to hybrid mobile development, with experience '
-        'in Flutter, Dart and React Native. I build Android, iOS and '
-        'SmartPOS applications, from MVP to test distribution via Google '
-        'Play and TestFlight and publishing to the stores. I work with '
-        'MVVM, BLoC/Cubit, REST APIs, native features and Offline First '
-        'strategies. At TOTVS, I was invited '
-        'to help structure a mobile team, contributing to technology '
-        'decisions, architectures and development standards. I built '
-        'shared Flutter libraries for the Design System and for '
-        'integrating with payment terminals and acquirers. I also have '
-        'experience with automated testing, CI/CD and fullstack '
-        'development with React, TypeScript, Angular, Node.js and Go. I '
-        'use AI, especially Claude Code, to speed up development and '
-        'improve the quality of deliveries.',
-    _ => 'Desenvolvo software há mais de 8 anos, sendo mais de 5 '
-        'dedicados ao desenvolvimento mobile híbrido, com experiência em '
-        'Flutter, Dart e React Native. Atuo no desenvolvimento de '
-        'aplicações Android, iOS e SmartPOS, do MVP à distribuição para '
-        'testes via Google Play e TestFlight e publicação nas lojas. '
-        'Trabalho com MVVM, BLoC/Cubit, APIs REST, recursos nativos e '
-        'estratégias Offline First. Na '
-        'TOTVS, fui convidado a participar da estruturação de uma equipe '
-        'mobile, contribuindo para decisões tecnológicas, arquiteturas e '
-        'padrões de desenvolvimento. Desenvolvi em Flutter bibliotecas '
-        'compartilhadas de Design System e integração com máquinas de '
-        'pagamento e adquirentes. Também tenho experiência com testes '
-        'automatizados, CI/CD e desenvolvimento fullstack com React, '
-        'TypeScript, Angular, Node.js e Go. Utilizo IA, especialmente '
-        'Claude Code, para acelerar o desenvolvimento e melhorar a '
-        'qualidade das entregas.',
+    'en' => "I've been developing software for over 8 years, more than 5 of "
+        'them in cross-platform mobile with Flutter, Dart and React '
+        'Native. I take Android, iOS and SmartPOS apps from MVP to store '
+        'release, with MVVM, Offline First and native feature '
+        'integration. At TOTVS, I helped structure the mobile team and '
+        'adopt Flutter, and built libraries for the Design System and for '
+        'payment terminal integration. I currently work as a mobile '
+        'specialist and full stack developer, with React, Node.js and '
+        'Azure, and use Claude Code to speed up deliveries with testing '
+        'and code review.',
+    _ => 'Desenvolvo software há mais de 8 anos, mais de 5 deles em mobile '
+        'multiplataforma com Flutter, Dart e React Native. Levo '
+        'aplicativos Android, iOS e SmartPOS do MVP à publicação nas '
+        'lojas, com MVVM, Offline First e integração com recursos '
+        'nativos. Na TOTVS, participei da estruturação da equipe mobile e '
+        'da adoção do Flutter, e criei bibliotecas de Design System e de '
+        'integração com máquinas de pagamento. Hoje atuo como '
+        'especialista mobile e full stack, com React, Node.js e Azure, e '
+        'uso Claude Code para acelerar entregas com testes e revisão de '
+        'código.',
   };
 }
 
@@ -134,6 +123,8 @@ const cvSkillGroups = <String, List<String>>{
   'mobile': [
     'Flutter',
     'Dart',
+    'React Native',
+    'Expo',
     'Android',
     'iOS',
     'SmartPOS',
@@ -176,6 +167,8 @@ const cvSkillGroups = <String, List<String>>{
     'Git',
     'GitHub',
     'GitHub Actions',
+    'Azure',
+    'Azure DevOps',
     'CI/CD',
     'Fastlane',
     'Flavors',
@@ -222,10 +215,14 @@ const cvCompanyDescriptions = {
   },
 };
 
-/// Who actually hired for a company's roles when it was an outsourced
-/// contract, keyed by [CvExperienceItem.company] — shown in italics before
+/// The working arrangement behind a company's roles when it wasn't direct
+/// employment (outsourced contract, client served as a contractor), keyed by [CvExperienceItem.company] — shown in italics before
 /// the role on screen and in both PDFs.
 const cvCompanyContractors = {
+  'M-Tech': {
+    'pt': 'Cliente, em contrato de prestação de serviços',
+    'en': 'Client, under a service agreement',
+  },
   'TOTVS': {
     'pt': 'Contratado pela TO-Brasil',
     'en': 'Hired through TO-Brasil',
@@ -233,6 +230,56 @@ const cvCompanyContractors = {
 };
 
 const cvExperienceList = [
+  CvExperienceItem(
+    company: 'M-Tech',
+    period: 'Out/2026 - atual',
+    role: {
+      'pt': 'Especialista Mobile e Desenvolvedor Full Stack | PJ',
+      'en': 'Mobile Specialist and Full Stack Developer | Contractor',
+    },
+    summary: {
+      'pt': 'Atuo como especialista mobile e desenvolvedor full stack em uma '
+          'plataforma digital web e mobile para o setor público municipal '
+          'de São Paulo, sob acordo de confidencialidade. Utilizo React '
+          'Native, Expo, React, TypeScript, Node.js, PostgreSQL e Azure, em '
+          'parceria com o tech lead e o time.',
+      'en': 'Working as a mobile specialist and full stack developer on a web '
+          'and mobile digital platform for the municipal public sector in '
+          'São Paulo, under a confidentiality agreement. Using React '
+          'Native, Expo, React, TypeScript, Node.js, PostgreSQL and Azure, '
+          'in partnership with the tech lead and the team.',
+    },
+    description: {
+      'pt': 'Evoluo a aplicação mobile multiplataforma em React Native com '
+          'Expo, cuidando da integração entre a parte nativa e o conteúdo '
+          'web via WebView, do armazenamento seguro do token e do uso sem '
+          'conexão. Participei do redesenho do front-end a partir do Figma, '
+          'com meta de acessibilidade WCAG 2.2 AA, utilizando React, '
+          'TypeScript, Tailwind, Radix UI e TanStack Query. Reduzi os erros '
+          'de tipagem do front-end de 191 para 0, com verificação no CI. '
+          'Desenvolvi, em equipe, uma API REST em Node.js com Fastify, Zod '
+          'e PostgreSQL, com autenticação e regras de autorização. '
+          'Estruturei pipelines de CI/CD no Azure DevOps e executei, junto '
+          'ao tech lead, a migração da infraestrutura para a Azure, com '
+          'Bicep. Implementei testes automatizados com Vitest e Playwright, '
+          'com piso de cobertura no pipeline, e reduzi o tempo da suíte da '
+          'API de 153 s para 75 s em medição local.',
+      'en': 'Evolving the cross-platform mobile application in React Native '
+          'with Expo, handling the integration between the native side and '
+          'web content through a WebView, secure token storage and offline '
+          'use. Took part in the front-end redesign from Figma, targeting '
+          'WCAG 2.2 AA accessibility, using React, TypeScript, Tailwind, '
+          'Radix UI and TanStack Query. Reduced front-end type errors from '
+          '191 to 0, with type checking in CI. Built, as part of the team, '
+          'a REST API in Node.js with Fastify, Zod and PostgreSQL, with '
+          'authentication and authorization rules. Structured CI/CD '
+          'pipelines on Azure DevOps and carried out, together with the '
+          'tech lead, the infrastructure migration to Azure, using Bicep. '
+          'Implemented automated tests with Vitest and Playwright, with a '
+          'coverage floor in the pipeline, and cut the API test suite time '
+          'from 153 s to 75 s in local measurements.',
+    },
+  ),
   CvExperienceItem(
     company: 'Mercado Pago',
     period: 'Jul/2025 - Jun/2026',
@@ -296,60 +343,66 @@ const cvExperienceList = [
       'pt': 'Desenvolvedor Mobile Sênior - Flutter',
       'en': 'Senior Mobile Developer - Flutter',
     },
+    summary: {
+      'pt': 'Atuei na plataforma mobile de produtos para hotelaria e food '
+          'service, desenvolvendo os aplicativos Minha Comanda Eletrônica e '
+          'Minha Governança Hoteleira para Android, iOS e SmartPOS. Fui '
+          'convidado, junto com outro desenvolvedor, a estruturar a equipe '
+          'mobile, que chegou a 3 desenvolvedores. Utilizei Flutter, Dart, '
+          'BLoC/Cubit, arquitetura em camadas, Repository Pattern e GetIt.',
+      'en': 'Worked on the mobile platform for hospitality and food service '
+          'products, building the Minha Comanda Eletrônica and Minha '
+          'Governança Hoteleira apps for Android, iOS and SmartPOS. Was '
+          'invited, along with another developer, to build the mobile team, '
+          'which grew to 3 developers. Used Flutter, Dart, BLoC/Cubit, '
+          'layered architecture, the Repository Pattern and GetIt.',
+    },
     description: {
-      'pt': 'Fui convidado, junto com outro desenvolvedor, a estruturar a '
-          'equipe mobile, que chegou a 3 desenvolvedores. Participei da '
-          'avaliação comparativa entre Flutter, React Native, Ionic e Xamarin, '
-          'que resultou na adoção do Flutter. Contribuí para a definição da '
-          'arquitetura, das bibliotecas e dos padrões técnicos da plataforma '
-          'mobile, em alinhamento com outras equipes da organização. Migrei '
-          'aplicações existentes de Ionic para Flutter. '
-          'Desenvolvi os aplicativos Minha Comanda Eletrônica e Minha '
-          'Governança Hoteleira para Android, iOS e SmartPOS, utilizando '
-          'Flutter, Dart, BLoC/Cubit, arquitetura em camadas, Repository '
-          'Pattern e injeção de dependências com GetIt. Implementei '
-          'funcionalidades Offline First com detecção de conectividade e '
-          'sincronização posterior de pedidos, utilizando Hive, SQLite e '
-          'SharedPreferences. Integrei APIs REST com Dio e comunicação em '
-          'tempo real via SignalR para notificações de pagamento. Desenvolvi '
-          'uma biblioteca compartilhada de componentes e tokens do Design '
-          'System corporativo, reutilizada entre as aplicações. Criei uma '
+      'pt': 'Participei da avaliação comparativa entre Flutter, React Native, '
+          'Ionic e Xamarin, que resultou na adoção do Flutter, e migrei '
+          'aplicações existentes de Ionic. Contribuí para a definição da '
+          'arquitetura, das bibliotecas e dos padrões técnicos da '
+          'plataforma mobile, em alinhamento com outras equipes da '
+          'organização. Implementei funcionalidades Offline First com '
+          'detecção de conectividade e sincronização posterior de pedidos, '
+          'utilizando Hive, SQLite e SharedPreferences. Integrei APIs REST '
+          'com Dio e comunicação em tempo real via SignalR para '
+          'notificações de pagamento. Desenvolvi uma biblioteca '
+          'compartilhada de componentes e tokens do Design System '
+          'corporativo, reutilizada entre as aplicações. Criei uma '
           'biblioteca Flutter de integração com diferentes modelos de '
           'SmartPOS, abstraindo particularidades de hardware via Platform '
           'Channels e MethodChannel. Integrei os adquirentes Cielo, Adyen, '
           'Getnet, PagSeguro, Rede e SafraPay, com Pix, TEF, leitura NFC e '
-          'impressão de comprovantes e relatórios. Implementei monitoramento '
-          'com Datadog e internacionalização em português, inglês e espanhol. '
-          'Configurei ambientes e builds por adquirente via flavors e '
-          'dart-define. Otimizei o CI/CD no Azure DevOps com análise estática, '
-          'lint customizado e Git Hooks. Publiquei e mantive os aplicativos na '
-          'Google Play, na App Store e em diferentes modelos de SmartPOS.',
-      'en': 'Was invited, along with another developer, to build the mobile '
-          'team, which grew to 3 developers. Took part in the comparative '
-          'evaluation of Flutter, React Native, Ionic and Xamarin, which led to '
-          'the adoption of Flutter. Contributed to defining the architecture, '
-          'libraries and technical standards of the mobile platform, aligned '
-          'with other teams across the organization. Migrated existing apps '
-          'from Ionic to Flutter. Built the Minha Comanda '
-          'Eletrônica and Minha Governança Hoteleira apps for Android, iOS and '
-          'SmartPOS, using Flutter, Dart, BLoC/Cubit, layered architecture, '
-          'the Repository Pattern and dependency injection with GetIt. '
-          'Implemented Offline First features with connectivity detection and '
-          'later order synchronization, using Hive, SQLite and '
-          'SharedPreferences. Integrated REST APIs with Dio and real-time '
-          'communication via SignalR for payment notifications. Built a shared '
-          'library of components and tokens for the corporate Design System, '
-          'reused across the applications. Created a Flutter library to '
-          'integrate with different SmartPOS models, abstracting away hardware '
-          'specifics via Platform Channels and MethodChannel. Integrated the '
-          'Cielo, Adyen, Getnet, PagSeguro, Rede and SafraPay acquirers, with '
-          'Pix, TEF, NFC reading and printing of receipts and reports. '
-          'Implemented monitoring with Datadog and internationalization in '
-          'Portuguese, English and Spanish. Configured per-acquirer '
-          'environments and builds via flavors and dart-define. Optimized '
-          'CI/CD on Azure DevOps with static analysis, a custom lint and Git '
-          'Hooks. Published and maintained the apps on Google Play, the App '
-          'Store and different SmartPOS models.',
+          'impressão de comprovantes e relatórios, com ambientes e builds '
+          'por adquirente via flavors e dart-define. Implementei '
+          'monitoramento com Datadog e internacionalização em português, '
+          'inglês e espanhol. Otimizei o CI/CD no Azure DevOps com análise '
+          'estática, lint customizado e Git Hooks. Publiquei e mantive os '
+          'aplicativos na Google Play, na App Store e em diferentes modelos '
+          'de SmartPOS.',
+      'en': 'Took part in the comparative evaluation of Flutter, React '
+          'Native, Ionic and Xamarin, which led to the adoption of Flutter, '
+          'and migrated existing apps from Ionic. Contributed to defining '
+          'the architecture, libraries and technical standards of the '
+          'mobile platform, aligned with other teams across the '
+          'organization. Implemented Offline First features with '
+          'connectivity detection and later order synchronization, using '
+          'Hive, SQLite and SharedPreferences. Integrated REST APIs with '
+          'Dio and real-time communication via SignalR for payment '
+          'notifications. Built a shared library of components and tokens '
+          'for the corporate Design System, reused across the applications. '
+          'Created a Flutter library to integrate with different SmartPOS '
+          'models, abstracting away hardware specifics via Platform '
+          'Channels and MethodChannel. Integrated the Cielo, Adyen, Getnet, '
+          'PagSeguro, Rede and SafraPay acquirers, with Pix, TEF, NFC '
+          'reading and printing of receipts and reports, with per-acquirer '
+          'environments and builds via flavors and dart-define. Implemented '
+          'monitoring with Datadog and internationalization in Portuguese, '
+          'English and Spanish. Optimized CI/CD on Azure DevOps with static '
+          'analysis, a custom lint and Git Hooks. Published and maintained '
+          'the apps on Google Play, the App Store and different SmartPOS '
+          'models.',
     },
   ),
   CvExperienceItem(
@@ -359,24 +412,27 @@ const cvExperienceList = [
       'pt': 'Desenvolvedor Front-End Pleno',
       'en': 'Mid-Level Front-End Developer',
     },
+    summary: {
+      'pt': 'Atuei no desenvolvimento e na manutenção de uma SPA Angular de '
+          'grande porte para hotelaria, utilizando RxJS, NgRx, Reactive '
+          'Forms e lazy loading, com pair programming, code review e apoio '
+          'do GitHub Copilot.',
+      'en': 'Worked on the development and maintenance of a large Angular SPA '
+          'for the hospitality industry, using RxJS, NgRx, Reactive Forms '
+          'and lazy loading, with pair programming, code review and support '
+          'from GitHub Copilot.',
+    },
     description: {
-      'pt': 'Desenvolvi e mantive funcionalidades em uma SPA Angular de grande '
-          'porte, utilizando RxJS, NgRx, Reactive Forms e lazy loading. '
-          'Integrei APIs REST com autenticação JWT e componentes dos Design '
+      'pt': 'Integrei APIs REST com autenticação JWT e componentes dos Design '
           'Systems PO UI e PrimeNG. Implementei testes unitários e E2E com '
           'Jasmine, Karma, Jest e Cypress. Otimizei pipelines de CI/CD no '
-          'Azure DevOps com cache de dependências e execução incremental de '
-          'tarefas via Nx. Apliquei boas práticas de desenvolvimento, análise '
-          'estática, pair programming e code review, com apoio do GitHub '
-          'Copilot.',
-      'en': 'Built and maintained features in a large Angular SPA, using RxJS, '
-          'NgRx, Reactive Forms and lazy loading. Integrated REST APIs with '
-          'JWT authentication and components from the PO UI and PrimeNG Design '
-          'Systems. Implemented unit and E2E tests with Jasmine, Karma, Jest '
-          'and Cypress. Optimized CI/CD pipelines on Azure DevOps with '
-          'dependency caching and incremental task execution via Nx. Applied '
-          'development best practices, static analysis, pair programming and '
-          'code review, supported by GitHub Copilot.',
+          'Azure DevOps com análise estática, cache de dependências e '
+          'execução incremental de tarefas via Nx.',
+      'en': 'Integrated REST APIs with JWT authentication and components from '
+          'the PO UI and PrimeNG Design Systems. Implemented unit and E2E '
+          'tests with Jasmine, Karma, Jest and Cypress. Optimized CI/CD '
+          'pipelines on Azure DevOps with static analysis, dependency '
+          'caching and incremental task execution via Nx.',
     },
   ),
   CvExperienceItem(
@@ -386,37 +442,39 @@ const cvExperienceList = [
       'pt': 'Desenvolvedor de Software - Flutter | Freelance',
       'en': 'Software Developer - Flutter | Freelance',
     },
-    description: {
+    summary: {
       'pt': 'Desenvolvi de forma autônoma uma aplicação mobile para gestão '
-          'financeira e fiscal de MEIs, da definição da arquitetura e do MVP, '
-          'publicado na Google Play, até a segunda versão, que chegou também '
-          'à App Store. '
-          'Estruturei o app de forma modular feature-first, utilizando '
-          'Flutter, Dart, BLoC/Cubit, Provider e princípios de inversão de '
-          'dependência. Integrei APIs REST com autenticação JWT, refresh token '
-          'e persistência local. Implementei o fluxo de onboarding para upload '
-          'de certificados digitais A1 (.pfx/.p12), utilizados na emissão de '
-          'NF-e e NFS-e. Criei um Design System próprio, com tokens e '
-          'componentes reutilizáveis baseados no Material Design. Implementei '
-          'a navegação com GoRouter e deep linking e o gerenciamento de '
-          'ambientes via dart-define. Automatizei os builds e a distribuição '
-          'iOS com GitHub Actions e Fastlane, incluindo publicação no '
-          'TestFlight.',
+          'financeira e fiscal de MEIs, da definição da arquitetura e do '
+          'MVP, publicado na Google Play, até a segunda versão, que chegou '
+          'também à App Store. Utilizei Flutter, Dart, BLoC/Cubit e '
+          'Provider.',
       'en': 'Independently built a mobile app for the financial and tax '
-          'management of MEIs (Brazilian micro-entrepreneurs), from defining '
-          'the architecture and the MVP, published on Google Play, to the '
-          'second version, which also reached the App Store. Structured the '
-          'app as modular '
-          'feature-first, using Flutter, Dart, BLoC/Cubit, Provider and '
-          'dependency inversion principles. Integrated REST APIs with JWT '
+          'management of MEIs (Brazilian micro-entrepreneurs), from '
+          'defining the architecture and the MVP, published on Google Play, '
+          'to the second version, which also reached the App Store. Used '
+          'Flutter, Dart, BLoC/Cubit and Provider.',
+    },
+    description: {
+      'pt': 'Estruturei o app de forma modular feature-first, com princípios '
+          'de inversão de dependência. Integrei APIs REST com autenticação '
+          'JWT, refresh token e persistência local. Implementei o fluxo de '
+          'onboarding para upload de certificados digitais A1 (.pfx/.p12), '
+          'utilizados na emissão de NF-e e NFS-e. Criei um Design System '
+          'próprio, com tokens e componentes reutilizáveis baseados no '
+          'Material Design. Implementei a navegação com GoRouter e deep '
+          'linking e o gerenciamento de ambientes via dart-define. '
+          'Automatizei os builds e a distribuição iOS com GitHub Actions e '
+          'Fastlane, incluindo publicação no TestFlight.',
+      'en': 'Structured the app as modular feature-first, with dependency '
+          'inversion principles. Integrated REST APIs with JWT '
           'authentication, refresh token and local persistence. Implemented '
           'the onboarding flow for uploading A1 digital certificates '
           '(.pfx/.p12), used to issue NF-e and NFS-e invoices. Created an '
-          'in-house Design System, with tokens and reusable components based '
-          'on Material Design. Implemented navigation with GoRouter and deep '
-          'linking, and environment management via dart-define. Automated iOS '
-          'builds and distribution with GitHub Actions and Fastlane, including '
-          'publishing to TestFlight.',
+          'in-house Design System, with tokens and reusable components '
+          'based on Material Design. Implemented navigation with GoRouter '
+          'and deep linking, and environment management via dart-define. '
+          'Automated iOS builds and distribution with GitHub Actions and '
+          'Fastlane, including publishing to TestFlight.',
     },
   ),
   CvExperienceItem(
@@ -426,23 +484,27 @@ const cvExperienceList = [
       'pt': 'Desenvolvedor Front-End - React | Freelance',
       'en': 'Front-End Developer - React | Freelance',
     },
+    summary: {
+      'pt': 'Desenvolvi de forma autônoma a aplicação web da Setfin, da '
+          'arquitetura à implementação do MVP, atuando no front-end com '
+          'React, Next.js e TypeScript e no back-end com Node.js, NestJS, '
+          'TypeORM e PostgreSQL.',
+      'en': 'Independently built Setfin’s web application, from the '
+          'architecture to the MVP implementation, working on the front end '
+          'with React, Next.js and TypeScript and on the back end with '
+          'Node.js, NestJS, TypeORM and PostgreSQL.',
+    },
     description: {
-      'pt': 'Desenvolvi de forma autônoma uma aplicação web, da arquitetura à '
-          'implementação do MVP, utilizando React, Next.js e TypeScript. '
-          'Estruturei uma arquitetura modular e um Design System próprio com '
-          '24 componentes reutilizáveis. Gerenciei o estado com Redux Toolkit '
-          'e Context API e integrei APIs REST com Axios e autenticação JWT. '
-          'Desenvolvi o back-end com Node.js, NestJS, TypeORM e PostgreSQL. '
-          'Configurei CI/CD com GitHub Actions e Docker, com deploy em '
-          'Kubernetes (GKE).',
-      'en': 'Independently built a web application, from the architecture to the '
-          'MVP implementation, using React, Next.js and TypeScript. Structured '
-          'a modular architecture and an in-house Design System with 24 '
-          'reusable components. Managed state with Redux Toolkit and Context '
-          'API and integrated REST APIs with Axios and JWT authentication. '
-          'Developed the back end with Node.js, NestJS, TypeORM and '
-          'PostgreSQL. Set up CI/CD with GitHub Actions and Docker, deploying '
-          'to Kubernetes (GKE).',
+      'pt': 'Estruturei uma arquitetura modular e um Design System próprio '
+          'com 24 componentes reutilizáveis. Gerenciei o estado com Redux '
+          'Toolkit e Context API e integrei APIs REST com Axios e '
+          'autenticação JWT. Configurei CI/CD com GitHub Actions e Docker, '
+          'com deploy em Kubernetes (GKE).',
+      'en': 'Structured a modular architecture and an in-house Design System '
+          'with 24 reusable components. Managed state with Redux Toolkit '
+          'and Context API and integrated REST APIs with Axios and JWT '
+          'authentication. Set up CI/CD with GitHub Actions and Docker, '
+          'deploying to Kubernetes (GKE).',
     },
   ),
   CvExperienceItem(
@@ -452,15 +514,21 @@ const cvExperienceList = [
       'pt': 'Desenvolvedor Front End',
       'en': 'Front-End Developer',
     },
+    summary: {
+      'pt': 'Atuei no desenvolvimento e na manutenção de aplicações web com '
+          'AngularJS, entregando novas funcionalidades e melhorias '
+          'contínuas.',
+      'en': 'Worked on the development and maintenance of web applications '
+          'with AngularJS, delivering new features and continuous '
+          'improvements.',
+    },
     description: {
-      'pt': 'Desenvolvi e mantive aplicações web com AngularJS, entregando novas '
-          'funcionalidades e melhorias contínuas. Introduzi React com '
-          'TypeScript em uma arquitetura de Micro Frontends, contribuindo para '
-          'a evolução da estrutura front-end.',
-      'en': 'Built and maintained web applications with AngularJS, delivering '
-          'new features and continuous improvements. Introduced React with '
-          'TypeScript into a Micro Frontends architecture, contributing to the '
-          'evolution of the front-end structure.',
+      'pt': 'Introduzi React com TypeScript em uma arquitetura de Micro '
+          'Frontends, contribuindo para a evolução da estrutura front-end. '
+          'Desenvolvi interfaces personalizadas para clientes.',
+      'en': 'Introduced React with TypeScript into a Micro Frontends '
+          'architecture, contributing to the evolution of the front-end '
+          'structure. Built custom interfaces for clients.',
     },
   ),
   CvExperienceItem(
@@ -470,12 +538,23 @@ const cvExperienceList = [
       'pt': 'Designer',
       'en': 'Designer',
     },
+    summary: {
+      'pt': 'Atuei na comunicação visual e na presença digital da empresa, do '
+          'site institucional aos materiais de marketing e à apresentação '
+          'dos produtos em 3D.',
+      'en': 'Worked on the company’s visual communication and digital '
+          'presence, from its website to marketing materials and 3D product '
+          'presentation.',
+    },
     description: {
-      'pt': 'Desenvolvi e mantive o site institucional em PHP, com melhorias de '
-          'interface e conteúdo e otimização para mecanismos de busca (SEO).',
-      'en':
-          'Built and maintained the company website in PHP, with interface and '
-              'content improvements and search engine optimization (SEO).',
+      'pt': 'Desenvolvi e mantive o site institucional em PHP, com melhorias '
+          'de interface e conteúdo e otimização para mecanismos de busca '
+          '(SEO). Produzi renderizações 3D de produtos, além de mockups e '
+          'protótipos com impressão 3D (FDM).',
+      'en': 'Built and maintained the company website in PHP, with interface '
+          'and content improvements and search engine optimization (SEO). '
+          'Produced 3D product renderings, as well as mockups and '
+          'prototypes with 3D printing (FDM).',
     },
   ),
   CvExperienceItem(
@@ -485,22 +564,26 @@ const cvExperienceList = [
       'pt': 'Desenvolvedor Full Stack',
       'en': 'Full Stack Developer',
     },
+    summary: {
+      'pt': 'Atuei em múltiplos projetos, desenvolvendo sistemas web e '
+          'aplicativos mobile híbridos, incluindo APIs e publicação nas '
+          'lojas, utilizando PhoneGap, AngularJS, PHP, CodeIgniter, MySQL e '
+          'SQLite.',
+      'en': 'Worked on multiple projects, building web systems and hybrid '
+          'mobile apps, including APIs and publishing to the app stores, '
+          'using PhoneGap, AngularJS, PHP, CodeIgniter, MySQL and SQLite.',
+    },
     description: {
-      'pt': 'Desenvolvi sistemas web e aplicativos mobile híbridos, incluindo '
-          'APIs e publicação nas lojas, utilizando PhoneGap, AngularJS, PHP, '
-          'CodeIgniter, MySQL e SQLite. Desenvolvi a v2 de uma aplicação web '
-          'mobile multiplataforma, da concepção à publicação nas lojas Apple e '
-          'Google. Desenvolvi uma aplicação desktop em C# integrada a '
-          'um dispositivo de monitoramento pulmonar por tomografia por '
-          'impedância elétrica (EIT), com leitura de dados em tempo real e '
-          'testes unitários.',
-      'en': 'Built web systems and hybrid mobile apps, including APIs and '
-          'publishing to the app stores, using PhoneGap, AngularJS, PHP, '
-          'CodeIgniter, MySQL and SQLite. Built version 2 of a cross-platform '
-          'mobile web app, from concept to publishing on the Apple and Google '
-          'stores. Built a C# desktop application integrated with a lung '
-          'monitoring device using Electrical Impedance Tomography (EIT), with '
-          'real-time data reading and unit tests.',
+      'pt': 'Desenvolvi a v2 de uma aplicação web mobile multiplataforma, da '
+          'concepção à publicação nas lojas Apple e Google. Desenvolvi uma '
+          'aplicação desktop em C# integrada a um dispositivo de '
+          'monitoramento pulmonar por tomografia por impedância elétrica '
+          '(EIT), com leitura de dados em tempo real e testes unitários.',
+      'en': 'Built version 2 of a cross-platform mobile web app, from concept '
+          'to publishing on the Apple and Google stores. Built a C# desktop '
+          'application integrated with a lung monitoring device using '
+          'Electrical Impedance Tomography (EIT), with real-time data '
+          'reading and unit tests.',
     },
   ),
 ];

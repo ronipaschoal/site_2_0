@@ -369,7 +369,7 @@ String buildSeoContent(String language, Map<String, String> strings) {
   for (final item in cvExperienceList) {
     out.writeln('<article><h3>${e.convert(item.role.resolve(language))} — '
         '${e.convert(item.company)}</h3>');
-    out.writeln('<p>${e.convert(item.period)}</p>');
+    out.writeln('<p>${e.convert(item.periodFor(language))}</p>');
     if (item.summaryFor(language) case final summary?) {
       out.writeln('<p>${e.convert(summary)}</p>');
     }

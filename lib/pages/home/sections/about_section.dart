@@ -305,7 +305,7 @@ class _Timeline extends StatelessWidget {
                   SizedBox(
                     width: isSmallScreen ? null : 200.0,
                     child: A11yCapsText(
-                      item.period,
+                      item.periodFor(languageCode),
                       style: periodStyle,
                     ),
                   ),

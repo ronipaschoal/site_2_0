@@ -72,6 +72,14 @@ void main() {
       expect(item.periodWithDurationFor('pt'), '2020 - 2021');
     });
 
+    test('an ongoing period is localized and has no duration', () {
+      final ongoing = withPeriod('Out/2026 - atual');
+      expect(ongoing.periodWithDurationFor('pt'), 'Out/2026 - atual');
+      expect(ongoing.periodWithDurationFor('en'), 'Out/2026 - present');
+      expect(ongoing.numericPeriodWithDurationFor('pt'), '10/2026 - atual');
+      expect(ongoing.numericPeriodWithDurationFor('en'), '10/2026 - present');
+    });
+
     test('numericPeriodWithDurationFor uses two-digit months', () {
       expect(
         withPeriod('Dez/2020 - Mar/2022').numericPeriodWithDurationFor('pt'),
