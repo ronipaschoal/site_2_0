@@ -332,7 +332,7 @@ const cvExperienceList = [
           'tracked the applications with Datadog, Kibana and Grafana. '
           'Collaborated through pair programming, code reviews and '
           'refactoring, encouraging knowledge sharing and good practices. Set '
-          'up the project’s CLAUDE.md and built a Claude Code plugin that '
+          "up the project's CLAUDE.md and built a Claude Code plugin that "
           'automates updating the shortcuts URLs.',
     },
   ),
@@ -489,7 +489,7 @@ const cvExperienceList = [
           'arquitetura à implementação do MVP, atuando no front-end com '
           'React, Next.js e TypeScript e no back-end com Node.js, NestJS, '
           'TypeORM e PostgreSQL.',
-      'en': 'Independently built Setfin’s web application, from the '
+      'en': "Independently built Setfin's web application, from the "
           'architecture to the MVP implementation, working on the front end '
           'with React, Next.js and TypeScript and on the back end with '
           'Node.js, NestJS, TypeORM and PostgreSQL.',
@@ -542,7 +542,7 @@ const cvExperienceList = [
       'pt': 'Atuei na comunicação visual e na presença digital da empresa, do '
           'site institucional aos materiais de marketing e à apresentação '
           'dos produtos em 3D.',
-      'en': 'Worked on the company’s visual communication and digital '
+      'en': "Worked on the company's visual communication and digital "
           'presence, from its website to marketing materials and 3D product '
           'presentation.',
     },
