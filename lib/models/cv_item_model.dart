@@ -87,6 +87,20 @@ class CvCompanyGroup with CvPeriod {
 mixin CvPeriod {
   String get period;
 
+  /// How an ongoing role's [period] ends, e.g. `'Out/2026 - atual'`.
+  static const _ongoing = 'atual';
+
+  /// [period] with the ongoing marker in the given language.
+  String periodFor(String languageCode) => _localizeOngoing(
+        period,
+        languageCode,
+      );
+
+  static String _localizeOngoing(String value, String languageCode) =>
+      languageCode == 'en' && value.endsWith(_ongoing)
+          ? value.replaceFirst(RegExp('$_ongoing\$'), 'present')
+          : value;
+
   static const _ptMonths = 'jan fev mar abr mai jun jul ago set out nov dez';
   static const _enMonths = 'jan feb mar apr may jun jul aug sep oct nov dec';
 
@@ -143,26 +157,36 @@ mixin CvPeriod {
   /// `'Jul/2025 - Jun/2026 · 1 ano'`.
   String periodWithDurationFor(String languageCode) {
     final duration = durationFor(languageCode);
-    return duration == null ? period : '$period · $duration';
+    final text = periodFor(languageCode);
+    return duration == null ? text : '$text · $duration';
   }
 
   /// [period] with each month as a two-digit number, e.g.
-  /// `'07/2025 - 06/2026'`. A free-form period comes back unchanged.
+  /// `'07/2025 - 06/2026'`, or `'10/2026 - atual'` while ongoing. A free-form
+  /// period comes back unchanged.
   String get numericPeriod {
-    final bounds = period.split('-').map(_parseMonth).toList();
-    if (bounds.length != 2 || bounds.contains(null)) return period;
+    final parts = period.split('-').map((part) => part.trim()).toList();
+    if (parts.length != 2) return period;
 
-    return bounds.map((month) {
-      final number = (month! % 12 + 1).toString().padLeft(2, '0');
-      return '$number/${month ~/ 12}';
-    }).join(' - ');
+    final numeric = [
+      for (final part in parts)
+        part == _ongoing ? part : _numericMonth(_parseMonth(part)),
+    ];
+    return numeric.contains(null) ? period : numeric.join(' - ');
+  }
+
+  static String? _numericMonth(int? month) {
+    if (month == null) return null;
+    final number = (month % 12 + 1).toString().padLeft(2, '0');
+    return '$number/${month ~/ 12}';
   }
 
   /// [numericPeriod] followed by its duration in parentheses, e.g.
   /// `'07/2025 - 06/2026 (1 ano)'`.
   String numericPeriodWithDurationFor(String languageCode) {
     final duration = durationFor(languageCode);
-    return duration == null ? numericPeriod : '$numericPeriod ($duration)';
+    final text = _localizeOngoing(numericPeriod, languageCode);
+    return duration == null ? text : '$text ($duration)';
   }
 }
 
